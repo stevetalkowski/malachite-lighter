@@ -18,7 +18,7 @@ for (const box of document.querySelectorAll('.slide')) {
 }
 
 // Can this device put a model into the room?
-if (document.createElement('a').relList?.supports?.('ar')) document.documentElement.classList.add('ar');
+if (document.createElement('a').relList?.supports?.('ar')) document.documentElement.classList.add('has-ar');
 
 // Chapters of the long video
 const story = document.getElementById('story-video');

@@ -42,7 +42,7 @@ section{background:var(--bg);color:var(--ink);padding:104px 0 96px}
 /* models for your own room */
 .ar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:32px 64px;margin-top:88px;align-items:center}
 .ar a{display:block;border-radius:4px;overflow:hidden}.ar a img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.ar a:hover img{transform:scale(1.025)}
-html.ar .cannot,html:not(.ar) .can{display:none}
+html.has-ar .cannot,html:not(.has-ar) .can{display:none}
 
 .why{background:#1e1b17}
 .big p{font-size:clamp(22px,2.2vw,29px);line-height:1.45;max-width:32em;margin-bottom:.8em}.big p:last-child{margin:0}
