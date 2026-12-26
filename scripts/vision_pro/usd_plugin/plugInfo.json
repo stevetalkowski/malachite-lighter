@@ -1,0 +1,3 @@
+{ "Plugins": [ { "Name": "appleStageMeta", "Type": "resource", "Root": ".", "LibraryPath": "", "ResourcePath": ".", "Info": { "SdfMetadata": {
+  "autoPlay": { "appliesTo": [ "layers" ], "type": "bool", "displayGroup": "Playback" },
+  "playbackMode": { "appliesTo": [ "layers" ], "type": "token", "displayGroup": "Playback" } } } } ] }

@@ -1,0 +1,5 @@
+"""hero_render.py - the opening picture of the page: frame 900 of the film, wider, with room for the title.  Blender -b vintage_lighter.blend -P scripts/page/hero_render.py -- <out.png> <shift x> <shift y>"""
+import bpy,sys; a=sys.argv[sys.argv.index('--')+1:]
+S=bpy.context.scene; p=bpy.context.preferences.addons['cycles'].preferences; p.compute_device_type='METAL'; p.get_devices(); [setattr(d,'use',d.type=='METAL') for d in p.devices]; S.cycles.device='GPU'; S.cycles.samples=640; S.cycles.adaptive_threshold=.012; S.render.use_motion_blur=False; S.render.dither_intensity=1.
+S.frame_set(900); m=max([m for m in S.timeline_markers if m.frame<=900 and m.camera],key=lambda m:m.frame); c=m.camera; [S.timeline_markers.remove(k) for k in list(S.timeline_markers)]; S.camera=c
+W,H,sx,sy=2880,1440,float(a[1]),float(a[2]); S.render.resolution_x,S.render.resolution_y,S.render.resolution_percentage=W,H,100; c.data.sensor_fit='HORIZONTAL'; c.data.shift_x=sx; c.data.shift_y=sy; S.render.image_settings.file_format='PNG'; S.render.image_settings.color_depth='16'; S.render.filepath=a[0]; bpy.ops.render.render(write_still=True); print('HERO DONE',c.name,c.data.lens)

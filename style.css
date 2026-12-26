@@ -1,0 +1,111 @@
+/* From 47 photos to fire. The colors of the film: dark studio, bronze, malachite. No web fonts, no libraries. */
+:root{--bg:#151311;--ink:#f1eadb;--dim:#b0a694;--gold:#d6aa60;--green:#4cc397;--line:#383229;--panel:#1e1b17}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:60px;-webkit-text-size-adjust:100%;background:#151311}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 "Avenir Next",Avenir,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+h1,h2,h3{font-family:Didot,"Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif;font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:clamp(56px,5.2vw,88px);line-height:1.06;letter-spacing:-.012em}h1 span{display:block}
+h2{font-size:clamp(36px,4.6vw,64px);line-height:1.06;letter-spacing:-.012em;margin-bottom:32px}
+h3{font-size:clamp(27px,2.5vw,34px);line-height:1.18;margin-bottom:16px}
+p{margin:0 0 16px;max-width:38em;text-wrap:pretty}
+a{color:var(--gold);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:2px}
+img,video{display:block;width:100%;height:auto;border-radius:3px}
+video{background:#0d0b0a}
+figure{margin:0}
+figcaption{font-size:15.5px;line-height:1.45;color:var(--dim);margin-top:10px;max-width:44em}
+.full figcaption{max-width:62em}
+.lead{font-size:clamp(20px,1.75vw,23px);line-height:1.5}
+.scroll{overflow-x:auto}
+
+/* opening picture */
+.hero{position:relative;min-height:min(94vh,900px);display:flex;align-items:center;overflow:hidden;background:#1b1815}
+.hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%;border-radius:0}
+.hero img{object-fit:cover;object-position:72% 50%}
+.hero .wrap{position:relative;padding:56px 0}
+.title{max-width:33rem}.title h1{white-space:nowrap}
+.title .lead{margin:26px 0 18px}
+.by{color:var(--dim);margin:26px 0 0}
+nav{position:sticky;top:0;z-index:5;background:#151311;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:30px;overflow-x:auto;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;font-size:16px;font-weight:500;white-space:nowrap;padding:15px 0 13px;border-bottom:2px solid transparent}
+nav a:hover,nav a.on{border-color:var(--gold)}
+
+section{background:var(--bg);color:var(--ink);padding:104px 0 96px}
+#film{padding-bottom:56px}#headset{padding-top:64px}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:32px 64px;margin-top:40px;align-items:start}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start}
+
+/* models for your own room */
+.ar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:32px 64px;margin-top:88px;align-items:center}
+.ar a{display:block;border-radius:4px;overflow:hidden}.ar a img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.ar a:hover img{transform:scale(1.025)}
+html.ar .cannot,html:not(.ar) .can{display:none}
+
+.why{background:#1e1b17}
+.big p{font-size:clamp(22px,2.2vw,29px);line-height:1.45;max-width:32em;margin-bottom:.8em}.big p:last-child{margin:0}
+
+/* the steps */
+.step{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:28px 64px;padding:60px 0;border-top:1px solid var(--line);align-items:start}
+.step:last-child{padding-bottom:0}
+.step h3{display:flex;gap:.55em;align-items:baseline}.no{color:var(--gold);min-width:.9em}
+.step .media{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.step.wide{grid-template-columns:minmax(0,1fr)}
+.step .below{grid-column:1/-1;margin-top:16px}
+.more{font-size:16.5px;margin-top:20px}
+.sizes{margin:22px 0 0;display:grid;gap:4px}.sizes div{display:flex;gap:14px}.sizes dt{color:var(--dim);min-width:5.2em}.sizes dd{margin:0;font-weight:500}
+.say{margin:24px 0 0}.found p{font-size:16.5px;margin:10px 0 0}.found .two{gap:8px}
+.roll{display:block;width:100%;min-width:680px;height:auto}.roll text{font-family:"Avenir Next",Avenir,"Segoe UI",Helvetica,sans-serif;font-size:14px;fill:var(--dim)}.roll .gr{stroke:var(--line)}.roll .lb{font-weight:600}.roll .n-vibes{fill:var(--gold)}.roll .n-piano{fill:var(--ink)}.roll .n-bass{fill:var(--green)}
+
+/* two pictures and a line to drag */
+.slide{position:relative;overflow:hidden;border-radius:3px;--x:50%}
+.slide img{border-radius:0;user-select:none;-webkit-user-select:none}
+.slide .top{position:absolute;inset:0;height:100%;object-fit:cover;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.slide::before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.35);pointer-events:none}
+.slide::after{content:"";position:absolute;z-index:1;top:50%;left:var(--x);width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;pointer-events:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M13.5 11.5 8 17l5.500 5.500M20.500 11.500 26 17l-5.500 5.500' fill='none' stroke='%23151311' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/34px no-repeat;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+.slide input{position:absolute;z-index:2;inset:0 -8px;width:calc(100% + 16px);height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.slide:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:4px}
+.slide span{position:absolute;z-index:1;bottom:9px;padding:2px 9px;border-radius:3px;background:rgba(18,15,13,.78);color:#f1eadb;font-size:14.5px;font-weight:500;pointer-events:none}.slide .l{left:9px}.slide .r{right:9px}
+
+/* the light sheet: what went wrong */
+.sheet{--bg:#efe8da;--ink:#1c1814;--dim:#5f5647;--gold:#7d530c;--green:#0b664b;--line:#cfc4af}
+.sheet .cols{margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.fault{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 64px;padding:48px 0;border-top:1px solid var(--line);align-items:start}
+.sheet .cols:first-of-type{margin-bottom:56px}
+.fix{color:var(--green)}.fix b{font-weight:600}
+.sheet .tests{grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line);padding-top:48px}
+.sheet .three{align-items:end}
+
+/* directing */
+table{border-collapse:collapse;width:100%;min-width:640px;margin-top:20px}
+th{text-align:left;font-weight:500;font-size:16px;color:var(--dim)}td,th{padding:18px 32px 18px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+td:first-child{font:italic 400 clamp(21px,1.9vw,25px)/1.35 Didot,"Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif;width:58%}td:nth-child(2){color:var(--dim)}td:nth-child(3){color:var(--green);font-weight:600}td:nth-child(n+2){white-space:nowrap}
+.tipshead{margin:72px 0 22px}
+.tips{list-style:none;padding:0;margin:0;counter-reset:t}.tips li{counter-increment:t;display:flex;gap:18px;padding:13px 0;font-size:clamp(20px,1.75vw,23px);line-height:1.4}.tips li::before{content:counter(t);color:var(--gold);font:400 1.3em/1.05 Didot,"Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif;min-width:1em}
+.bars{margin:0;display:grid;gap:14px;max-width:900px}.bar{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:center}.bar dd{margin:0;display:flex;align-items:center;gap:14px}.bar i{display:block;height:20px;min-width:3px;border-radius:0 4px 4px 0;background:var(--gold)}.bar.all i{background:var(--dim)}.bar b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}.bar dd i{flex:0 1 auto}
+.note{font-size:16px;color:var(--dim);margin-top:22px}
+
+.chapters{list-style:none;margin:28px 0 0;padding:0;columns:3;column-gap:48px}.chapters li{break-inside:avoid}
+.chapters button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;width:100%;padding:8px 0;font-size:17px;line-height:1.35;border-bottom:1px solid transparent}.chapters button:hover{border-color:var(--gold)}.chapters button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.chapters span{color:var(--gold);font-variant-numeric:tabular-nums;min-width:2.4em}
+
+.files{list-style:none;padding:0;margin:28px 0 36px;border-top:1px solid var(--line)}.files a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr) 8em;gap:6px 32px;padding:18px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;align-items:baseline}.files b{font-weight:600;color:var(--gold)}.files a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}.files span{color:var(--ink)}.files i{font-style:normal;color:var(--dim);font-size:16px;text-align:right}
+footer{padding:48px 0 72px;border-top:1px solid var(--line);font-size:16px;color:var(--dim)}footer p{margin-bottom:8px;max-width:60em}
+
+@media(max-width:1100px){
+ .hero{display:block;min-height:0}.hero picture,.hero img{position:static;height:auto}.hero .wrap{padding:36px 0 56px}.title{max-width:38rem}.title h1{white-space:normal;font-size:min(12vw,84px)}
+ .cols,.ar,.step,.fault,.sheet .cols{grid-template-columns:minmax(0,1fr)}.ar{margin-top:72px}
+.found .two{grid-template-columns:minmax(0,1fr)}
+ .step .words,.fault .words{max-width:40em}.chapters{columns:2}
+}
+@media(max-width:720px){
+ .found .two{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body{font-size:17px}section{padding:72px 0 64px}.wrap{width:calc(100% - 40px)}#film{padding-bottom:36px}#headset{padding-top:44px}
+ .four{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.three{grid-template-columns:minmax(0,1fr)}.sheet .three{gap:16px}.step,.fault{padding:44px 0}
+ nav .wrap{gap:24px}.chapters{columns:1}.files a{grid-template-columns:minmax(0,1fr) auto}.files span{grid-column:1/-1;grid-row:2}.bar{grid-template-columns:minmax(0,1fr);gap:4px}
+ .full{margin-inline:-20px}.full>video{border-radius:0}.full figcaption{padding-inline:20px}
+ table{min-width:0}thead{display:none}tr{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;padding:18px 0;border-bottom:1px solid var(--line)}td{border:0;padding:0}td:first-child{grid-column:1/-1;width:auto;margin-bottom:6px}td:nth-child(n+2){white-space:normal}td:nth-child(3)::before{content:"→ ";color:var(--dim);font-weight:400}
+}
+@media(max-width:480px){#headset .cols .two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ar a img{transition:none}}

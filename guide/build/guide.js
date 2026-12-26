@@ -1,0 +1,8 @@
+(()=>{const P=/*PLOTS*/,tip=document.createElement('div');tip.id='tip';document.body.append(tip);
+for(const p of P){const s=document.getElementById(p.id);if(!s)continue;const c=s.querySelector('.cr');
+s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect(),k=p.W/r.width,x=(e.clientX-r.left)*k,u=Math.max(0,Math.min(1,(x-p.L)/(p.W-p.L-p.R))),v=p.xm[0]+u*(p.xm[1]-p.xm[0]);c.setAttribute('x1',p.L+u*(p.W-p.L-p.R));c.setAttribute('x2',p.L+u*(p.W-p.L-p.R));c.setAttribute('visibility','visible');
+const at=q=>{let i=q.findIndex(a=>a[0]>=v);if(i<1)return q[i<0?q.length-1:0][1];const[a,b]=[q[i-1],q[i]];return a[1]+(b[1]-a[1])*(v-a[0])/(b[0]-a[0]||1)};const d=p.ym[1]>1?0:2;
+tip.textContent=v.toFixed(2)+p.unit[0]+'\n'+p.series.map(q=>(p.series.length>1?q.name+': ':'')+at(q.p).toFixed(d)+p.unit[1]).join('\n');tip.style.left=Math.min(innerWidth-150,e.clientX+16)+'px';tip.style.top=e.clientY+16+'px';tip.style.opacity=1});
+s.addEventListener('pointerleave',()=>{tip.style.opacity=0;c.setAttribute('visibility','hidden')})}
+const io=new IntersectionObserver(E=>{for(const e of E){const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}},{rootMargin:'120px'});if(matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('video').forEach(v=>{v.autoplay=false;v.controls=true;v.pause()});else document.querySelectorAll('video').forEach(v=>io.observe(v));
+const A=[...document.querySelectorAll('nav a')],T=A.map(a=>document.querySelector(a.getAttribute('href')));addEventListener('scroll',()=>{let k=-1;T.forEach((t,i)=>{if(t.getBoundingClientRect().top<innerHeight*.4)k=i});A.forEach((a,i)=>a.classList.toggle('on',i==k))},{passive:true})})()
